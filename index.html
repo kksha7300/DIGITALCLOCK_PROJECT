@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #282c34;
+            color: white;
+            height: 100vh;
+            justify-content: center;
+            display: flex;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .clockcontainer {
+            text-align: center;
+            font-family: 48px;
+            border: 2px solid white;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="clockcontainer">
+        <h1 class="clock">00:00:00</h1>
+    </div>
+    <script>
+        setInterval(() => {
+            let element = document.querySelector('.clock');
+            const options ={
+                timeZone: 'Asia/kolkata',
+                hour : '2-digit',
+                minute : '2-digit',
+                second : '2-digit',
+            }
+    let time = new Date();
+    element.textContent = time.toLocaleTimeString('en-us',options)
+    
+}, 1000);
+    </script>
+</body>
+
+</html>
